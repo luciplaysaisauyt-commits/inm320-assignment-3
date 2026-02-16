@@ -1,0 +1,21 @@
+{
+  "name": "assignment-3-ssas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "sass": "sass --watch public/assets/scss/style.scss:public/assets/css/style.css",
+  "server": "lite-server",
+  "dev": "concurrently \"npm run sass\" \"npm run server\"",
+  "build": "sass public/assets/scss/style.scss public/assets/css/style.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "lite-server": "^2.6.1",
+    "sass": "^1.97.3"
+  }
+}

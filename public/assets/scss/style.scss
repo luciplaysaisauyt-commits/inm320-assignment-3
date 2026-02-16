@@ -1,0 +1,316 @@
+/* Converted from the original reference CSS to SCSS */
+
+$fontBody: "Quando", serif;
+$fontHeading: "Josefin Sans", sans-serif;
+
+$sizeBase: 15px;
+
+$colorText: #787878;
+$colorLink: #111111;
+$colorLinkHover: #999999;
+
+$colorNav: #324360;
+$colorAccent: #35c4ce;
+
+$footerBg: #eaf2ff;
+$footerText: #989898;
+
+$subNavBg: #f0f0f0;
+$subNavBorder: #e9e9e9;
+
+$white: #ffffff;
+$black: #000;
+
+$containerMobile: 94%;
+$containerDesktop: 90%;
+
+$bpMd: 650px;
+
+@mixin flexCenter($justify: center, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin smooth($prop: all, $time: 0.2s, $ease: ease) {
+  transition: #{$prop} #{$time} #{$ease};
+}
+
+body {
+  font-family: $fontBody;
+  font-size: $sizeBase;
+  color: $colorText;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin-bottom: 25px;
+  line-height: 1.6em;
+}
+
+a {
+  font-weight: 400;
+  text-decoration: none;
+  color: $colorLink;
+  @include smooth(all, 0.2s);
+
+  &:hover {
+    color: $colorLinkHover;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 25px;
+  margin-bottom: 20px;
+  font-family: $fontHeading;
+  font-weight: 400;
+  line-height: 1.3em;
+  word-wrap: break-word;
+  color: $colorLink;
+}
+
+h1 { font-size: 37px; }
+h2 { font-size: 31px; }
+h3 { font-size: 26px; }
+h4 { font-size: 21px; }
+h5 { font-size: 18px; }
+h6 { font-size: 15px; }
+
+.container {
+  width: $containerMobile;
+  margin: 0 auto;
+}
+
+/* header and main nav */
+header {
+  font-family: $fontHeading;
+
+  nav {
+    ul {
+      display: none;
+    }
+  }
+}
+
+.top-logo {
+  width: 200px;
+  margin: 20px auto 40px;
+}
+
+/* posts */
+article {
+  margin-bottom: 50px;
+  @include flexCenter(flex-start, stretch);
+  flex-wrap: wrap;
+}
+
+.image-part {
+  margin-bottom: 10px;
+}
+
+.post-title {
+  margin-top: 0;
+
+  a {
+    color: $colorNav;
+    text-transform: uppercase;
+    font-size: 26px;
+    font-weight: 900;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    line-height: 1.3em;
+    @include smooth(all, 0.3s);
+
+    &:hover {
+      color: $colorAccent;
+    }
+  }
+}
+
+/* footer */
+footer {
+  padding: 30px 0;
+  text-align: center;
+  background: $footerBg;
+  color: $footerText;
+}
+
+#footer {
+  a {
+    color: $footerText;
+
+    &:hover {
+      color: $colorLink;
+    }
+  }
+}
+
+.footer-logo {
+  width: 200px;
+  margin: 20px auto;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.footer-social-links {
+  padding: 20px 0;
+  line-height: 2em;
+
+  a {
+    margin: 0 10px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    span {
+      display: none;
+    }
+  }
+}
+
+#footer-copyright {
+  padding: 20px 0;
+  font-size: 12px;
+  color: $footerText;
+}
+
+@media only screen and (min-width: $bpMd) {
+  .container {
+    width: $containerDesktop;
+  }
+
+  header {
+    nav {
+      max-width: 1170px;
+      margin: 0 auto;
+      @include flexCenter(center, center);
+      height: 60px;
+
+      ul {
+        display: flex;
+
+        li {
+          margin: 0 15px;
+          position: relative;
+          line-height: 24px;
+
+          &.menu-item-has-children > a::after {
+            margin-left: 7px;
+            font-family: "Font Awesome 5 Free";
+            font-size: 13px;
+            color: $colorNav;
+            content: "\f078";
+          }
+
+          &:hover {
+            ul {
+              visibility: visible;
+              opacity: 1;
+            }
+          }
+        }
+
+        a {
+          font-family: $fontHeading;
+          color: $colorNav;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          font-size: 12px;
+          font-weight: 900;
+
+          &:hover {
+            color: $colorAccent;
+          }
+        }
+
+        .current-menu-item {
+          a {
+            border-bottom: 2px solid $colorNav;
+          }
+        }
+
+        /* sub nav */
+        ul {
+          visibility: hidden;
+          opacity: 0;
+          display: block;
+          position: absolute;
+          z-index: 9999;
+          left: 0;
+          background: $subNavBg;
+          @include smooth(all, 0.2s, ease-out);
+
+          li {
+            border-top: 1px solid $subNavBorder;
+            margin: 0;
+          }
+
+          a {
+            display: block;
+            color: $colorLink;
+            min-width: 175px;
+            margin: 0;
+            padding: 20px 10px;
+            line-height: 1.4em;
+            letter-spacing: 1px;
+            @include smooth(all, 0.35s);
+
+            &:hover {
+              background: $white;
+              color: $black;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* posts */
+  article {
+    display: flex;
+  }
+
+  .image-part {
+    flex: 1;
+    overflow: hidden;
+    margin-bottom: 0;
+
+    img {
+      @include smooth(transform, 3.5s, ease-in-out);
+
+      &:hover {
+        transform: scale(1.5, 1.5);
+      }
+    }
+  }
+
+  .content-part {
+    flex: 1;
+    padding-left: 50px;
+  }
+
+  /* footer */
+  .footer-social-links {
+    a {
+      margin: 0 28px;
+
+      span {
+        display: inline;
+        font-size: 11px;
+      }
+    }
+
+    i {
+      margin-right: 5px;
+    }
+  }
+}
